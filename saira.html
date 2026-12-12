@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efe3d1">
+
+  <!-- This is the text shown on the browser tab -->
+  <title>happy 20th</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+
+    <header class="intro">
+      <p class="eyebrow">for saira</p>
+      <h1>happy 20th</h1>
+    </header>
+
+    <!-- ================= FLOWER LIST (above the bouquet) =================
+         Each flower is one <li>. --c is the colour of its bullet + name. -->
+    <section class="meanings" aria-label="The flowers in the bouquet and what they mean">
+      <h2>what's in your bouquet</h2>
+      <ul class="flower-list">
+        <li style="--c:#5a0f22">
+          <b>black baccara roses</b>; deep love, mystery, and strength.
+          <i>a reminder that some ppl are impossible to forget.</i>
+        </li>
+        <li style="--c:#a58f6a">
+          <b>white&amp;ivory blooms</b>; purity, peace, and new beginnings.
+          <i>a wish for a life filled w gentle moments and endless happiness.</i>
+        </li>
+        <li style="--c:#a3204b">
+          <b>burgundy dahlias</b>; inner strength, grace, and beauty.
+          <i>a reminder to always embrace your lovely self.</i>
+        </li>
+        <li style="--c:#d0688a">
+          <b>pale pink lisianthuses</b>; appreciation, kindness, and gentle affection.
+          <i>a little reminder of how great it is to have you here.</i>
+        </li>
+        <li style="--c:#9c9378">
+          <b>white freesias</b>; innocence, trust, and friendship.
+          <i>hope for us to last and for it to feel like home when we&rsquo;re together.</i>
+        </li>
+        <li style="--c:#d6508c">
+          <b>pink astilbe</b>; patience, love, and devotion.
+          <i>the most beautiful things bloom in their own time.</i>
+        </li>
+        <li style="--c:#6b3a22">
+          <b>chocolate cosmos</b>; passion, uniqueness, and deep affection.
+          <i>reminder that theres smth special abt being one of a kind.</i>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= THE SCENE (drawn in characters by script.js) ================= -->
+    <section class="stage" id="stage">
+      <canvas id="ascii" role="img"
+        aria-label="A bouquet of flowers swaying in the wind, lying behind a red velvet cake with two golden candles shaped like a 2 and a 0"></canvas>
+
+      <!-- ================= THE LETTER (click it to read bigger) ================= -->
+      <div class="letter" id="letter" role="button" tabindex="0" aria-expanded="false" aria-label="Open the letter">
+        <div class="body">
+          <p>happy birthday my sweet girl &lt;3. i know youre probably receiving this days too late but i wanted to make this perfect for you, im still working on the whole thing as i type this out. i cant even begin to give you a real bouquet with the flowers i coded, i doubt id even find these flowers but i took my time to find pretty flowers with equally pretty meanings that could get even remotely close to how much i feel for you. i hope you have the sweetest day to match yourself and know that i will always cheer for you, ill always be on your side and keep loving and caring for you in unfathomable amounts, for as long as i live. i love you so so so much saira. i hope you like my gift.</p>
+        </div>
+        <div class="tap">a little letter for you<br><span>click to read</span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="backdrop" id="backdrop"></div>
+  <script src="script.js"></script>
+</body>
+</html>

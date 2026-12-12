@@ -1,0 +1,193 @@
+/* =========================================================
+   happy 20th — styles (monospace / terminal feel on cream)
+   ========================================================= */
+
+:root {
+  --w: min(94vw, 1100px);          /* width of the list + scene */
+  --ink: #5b3a2e;
+  --wine: #6e1a2d;
+  --soft: #9b7b66;
+  --rose: #a05a68;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--mono);
+  /* off-white, creamy, a little brown */
+  background: radial-gradient(ellipse at 50% 30%, #f7efe3 0%, #efe3d1 55%, #e6d6bd 100%) fixed;
+  overflow-x: hidden;
+}
+
+.page {
+  position: relative;
+  padding: clamp(1rem, 3vw, 2.2rem) 0 3rem;
+}
+
+/* ---------- heading ---------- */
+.intro { text-align: center; margin-bottom: 1.4rem; }
+.eyebrow {
+  margin: 0;
+  font-size: .8rem;
+  letter-spacing: .4em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.intro h1 {
+  margin: .25em 0 0;
+  font-size: clamp(2rem, 6.5vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--wine);
+}
+.intro h1::after {                 /* blinking cursor */
+  content: '_';
+  margin-left: .08em;
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- flower list ---------- */
+.meanings {
+  width: var(--w);
+  margin: 0 auto 1.8rem;
+  text-align: center;
+}
+.meanings h2 {
+  margin: 0;
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--wine);
+}
+.flower-list {
+  list-style: none;
+  margin: 1.2rem auto 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 2.6rem;
+  text-align: left;
+  font-size: .88rem;
+  line-height: 1.55;
+}
+.flower-list li {
+  position: relative;
+  padding-left: 1.7em;
+}
+.flower-list li::before {          /* the bullet, coloured like the flower */
+  content: '*';
+  position: absolute;
+  left: .1em;
+  top: 0;
+  font-weight: 700;
+  color: var(--c);
+}
+.flower-list b {
+  font-weight: 700;
+  color: var(--c);
+}
+.flower-list i {                   /* the little reminder line */
+  display: block;
+  font-style: normal;
+  color: var(--rose);
+}
+
+/* ---------- scene ---------- */
+.stage {
+  position: relative;
+  width: var(--w);
+  margin: 0 auto;
+}
+#ascii {
+  display: block;
+  width: 100%;
+}
+
+/* ---------- the letter ---------- */
+.letter {
+  position: absolute;
+  left: 74%;
+  top: 67%;
+  width: 22.5%;
+  padding: .9em 1em 1em;
+  font-family: var(--mono);
+  font-size: calc(var(--w) * .0112);
+  line-height: 1.4;
+  color: #7c4a52;
+  /* pale dusty pink paper */
+  background: linear-gradient(165deg, #f1d7d8 0%, #e9c8cb 60%, #e3bdc1 100%);
+  border-radius: 3px;
+  outline: 1px dashed rgba(150, 90, 100, .35);
+  outline-offset: -.45em;
+  box-shadow: 0 .5em 1.2em rgba(90, 45, 40, .22), 0 .1em .25em rgba(90, 45, 40, .2);
+  transform: rotate(3deg);
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.letter:hover, .letter:focus-visible {
+  transform: rotate(1deg) translateY(-.3em) scale(1.03);
+  box-shadow: 0 .8em 1.6em rgba(90, 45, 40, .26), 0 .1em .25em rgba(90, 45, 40, .2);
+  outline-color: rgba(150, 90, 100, .55);
+}
+.letter p { margin: 0; }
+.letter .tap { display: none; text-align: center; padding: .4em 0; }
+.letter .tap span { font-size: .85em; opacity: .8; }
+
+/* closed card: show the first lines, fade out, invite a click */
+.letter:not(.open) .body {
+  max-height: 8.4em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+.letter:not(.open) .tap { display: block; padding: .1em 0 0; }
+
+/* opened (click / tap the letter) */
+.letter.open {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: min(90vw, 520px);
+  max-height: 86vh;
+  overflow: auto;
+  padding: 1.5em 1.6em 1.6em;
+  font-size: clamp(14px, 3.6vw, 17px);
+  line-height: 1.6;
+  transform: translate(-50%, -50%) rotate(-1deg);
+  z-index: 30;
+  cursor: zoom-out;
+}
+.letter.open .body { display: block; }
+.letter.open .tap { display: none; }
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(70, 40, 28, .38);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+.backdrop.show { opacity: 1; pointer-events: auto; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 760px) {
+  .flower-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  /* the letter is too small to read here: show a label, tap to open */
+  .letter:not(.open) .body { display: none; }
+  .letter:not(.open) .tap  { display: block; font-size: calc(var(--w) * .028); }
+  .letter:not(.open) { width: 25%; left: 72%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro h1::after { animation: none; }
+}
